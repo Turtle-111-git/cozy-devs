@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cozy Developers — Premium Web Development Agency</title>
+<meta name="description" content="Cozy Developers builds animated, business and e-commerce websites. Browse packages and order online.">
+<meta name="theme-color" content="#f7efe3">
+<meta property="og:title" content="Cozy Developers — Premium Web Development Agency">
+<meta property="og:description" content="Animated, business and e-commerce websites. Browse packages and order online.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7efe3;--bg2:#efe2cf;--ink:#2b1f17;--mute:#6f5b4b;--brown:#8a5a3b;--acc:#c98a52;--card:rgba(255,250,242,.65);--line:rgba(138,90,59,.18);--sh:0 10px 30px rgba(80,50,25,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1611;--bg2:#271d16;--ink:#f3e8d8;--mute:#bba58f;--brown:#d9a373;--acc:#c98a52;--card:rgba(50,38,29,.6);--line:rgba(217,163,115,.2);--sh:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1611;--bg2:#271d16;--ink:#f3e8d8;--mute:#bba58f;--brown:#d9a373;--acc:#c98a52;--card:rgba(50,38,29,.6);--line:rgba(217,163,115,.2);--sh:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.4rem,7vw,4.6rem)}h2{font-size:clamp(1.8rem,4vw,2.8rem)}
+a{color:inherit}section{padding:84px 20px;position:relative}.wrap{max-width:1120px;margin:auto}
+.sub{color:var(--mute);max-width:620px}.center{text-align:center}.center .sub{margin:0 auto 40px}
+.btn{display:inline-block;border:0;cursor:pointer;font:600 15px Inter,sans-serif;padding:14px 26px;border-radius:99px;background:linear-gradient(135deg,var(--acc),var(--brown));color:#fff;text-decoration:none;box-shadow:var(--sh);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--sh)}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:calc(10px + env(safe-area-inset-top,0px)) 20px 10px;background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font:700 1.3rem Fraunces,serif;text-decoration:none;display:flex;gap:8px;align-items:center}.logo i{font-style:normal;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--brown));color:#fff;font-size:15px}
+.links{display:flex;gap:22px;align-items:center}.links a{text-decoration:none;color:var(--mute);font-weight:500;font-size:14px;transition:color .2s}.links a:hover{color:var(--brown)}
+.burger{display:none;background:none;border:0;font-size:26px;color:var(--ink);cursor:pointer}
+@media(max-width:820px){.burger{display:block}.links{position:fixed;top:calc(58px + env(safe-area-inset-top,0px));left:12px;right:12px;flex-direction:column;padding:20px;border-radius:20px;background:var(--bg2);border:1px solid var(--line);box-shadow:var(--sh);display:none}.links.open{display:flex}}
+#loader{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;transition:opacity .6s,visibility .6s}#loader.done{opacity:0;visibility:hidden}
+.cup{font-size:54px;animation:bob 1.2s ease-in-out infinite}.bar{width:160px;height:4px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:14px}.bar b{display:block;height:100%;width:40%;background:var(--acc);animation:slide 1s infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-6deg)}}@keyframes slide{from{margin-left:-40%}to{margin-left:100%}}
+.hero{min-height:100svh;display:grid;align-items:center;padding-top:110px;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;animation:float 12s ease-in-out infinite;pointer-events:none}
+.b1{width:340px;height:340px;background:var(--acc);top:8%;left:-80px}.b2{width:300px;height:300px;background:var(--brown);bottom:5%;right:-60px;animation-delay:-5s}
+@keyframes float{50%{transform:translate(40px,-50px) scale(1.12)}}
+.chip{display:inline-block;padding:6px 14px;border-radius:99px;font-size:13px;font-weight:600;color:var(--brown);margin-bottom:18px}
+.rot{color:var(--brown);display:inline-block;min-width:1ch}.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.floaty{position:absolute;font-size:34px;animation:float 9s ease-in-out infinite;opacity:.3;z-index:0;pointer-events:none}.hero .wrap{z-index:1}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{padding:28px;transition:transform .3s,box-shadow .3s}.card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(80,50,25,.2)}
+.ico{font-size:30px;margin-bottom:10px}
+.price{font:700 2.2rem Fraunces,serif;color:var(--brown)}.price small{font:500 13px Inter;color:var(--mute)}
+.pk ul{list-style:none;padding:0;margin:16px 0 22px}.pk li{padding:5px 0 5px 26px;position:relative;font-size:14.5px}.pk li:before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:700}
+.pk.pop{border-color:var(--acc);outline:2px solid var(--acc)}.pk .btn{width:100%;text-align:center}
+.tag{font-size:12px;font-weight:700;color:#fff;background:var(--brown);padding:3px 10px;border-radius:99px;float:right}
+.bg2{background:var(--bg2)}
+details{padding:18px 22px;margin-bottom:12px}summary{cursor:pointer;font-weight:600}details p{color:var(--mute);margin:10px 0 0}
+input,select,textarea{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:12px}
+.two{display:grid;gap:0 14px;grid-template-columns:1fr 1fr}@media(max-width:600px){.two{grid-template-columns:1fr}}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(20,12,6,.55);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}.modal.on{display:flex}
+.modal .box{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:28px;border-radius:24px;border:1px solid var(--line);animation:pop .35s}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.x{float:right;background:none;border:0;font-size:24px;color:var(--ink);cursor:pointer}
+.oid{font:700 1.6rem Fraunces,serif;color:var(--brown);letter-spacing:1px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+footer{padding:40px 20px calc(40px + env(safe-area-inset-bottom,0px));background:var(--bg2);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}.stat{font:700 2rem Fraunces,serif;color:var(--brown)}
+#admin{display:none;min-height:100vh;padding-top:100px}#admin.on{display:block}
+.st-new{color:#c0392b}.st-done{color:#2e8b57}
+.setbtn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+#setPanel{position:fixed;top:calc(62px + env(safe-area-inset-top,0px));right:12px;width:min(320px,calc(100vw - 24px));z-index:60;padding:16px;display:none;background:var(--bg2)}
+#setPanel.on{display:block}#setPanel b{display:block;font-size:13px;color:var(--mute);margin:4px 0 6px}
+.seg{display:flex;gap:6px;margin-bottom:12px}.seg button,.opt{font:600 13px Inter,sans-serif;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.seg button{flex:1}
+.lst{max-height:132px;overflow-y:auto;display:grid;gap:6px;margin-bottom:12px}.opt{text-align:start}.sel{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
+@media(min-width:1800px){html{zoom:1.25}.hero{min-height:calc(100svh/1.25)}#admin{min-height:calc(100vh/1.25)}.modal .box{max-height:calc(92vh/1.25)}}
+@media(min-width:2500px){html{zoom:1.7}.hero{min-height:calc(100svh/1.7)}#admin{min-height:calc(100vh/1.7)}.modal .box{max-height:calc(92vh/1.7)}}
+@media(min-width:3400px){html{zoom:2.2}.hero{min-height:calc(100svh/2.2)}#admin{min-height:calc(100vh/2.2)}.modal .box{max-height:calc(92vh/2.2)}}
+.toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:300;background:var(--brown);color:#fff;padding:14px 20px;border-radius:14px;box-shadow:var(--sh);font-weight:600}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="center"><div class="cup">☕</div><div class="logo" style="justify-content:center">Cozy Developers</div><div class="bar" style="margin-inline:auto"><b></b></div></div></div>
+
+<nav><div class="wrap">
+<a class="logo" href="#top"><i>C</i>Cozy Developers</a>
+<button class="burger" id="burger" aria-label="Menu" style="font:600 14px Inter,sans-serif">Menu</button>
+<div class="links" id="links">
+<a href="#services">Services</a><a href="#shop">Shop</a><a href="#custom">Custom</a><a href="#why">Why us</a><a href="#faq">FAQ</a><a href="#track">Track Order</a><a href="#contact">Contact</a>
+<a href="#" id="signBtn">Sign in</a><a href="#admin" id="adminLink">Admin</a>
+<a class="btn" href="#shop" style="color:#fff;padding:9px 20px">Get Started</a>
+</div><button class="setbtn" id="setBtn" aria-label="Theme, language and currency">≡</button></div></nav>
+<div id="setPanel" class="glass"><b>Theme</b><div class="seg"><button data-th="light">☀ Light</button><button data-th="dark">🌙 Dark</button><button data-th="auto">Auto</button></div><b>Language</b><div class="lst" id="langList"></div><b>Currency</b><div class="lst" id="curList"></div></div>
+
+<main id="site">
+<section class="hero" id="top">
+<div class="blob b1"></div><div class="blob b2"></div>
+<span class="floaty" style="top:22%;right:12%">✨</span><span class="floaty" style="bottom:18%;left:10%;animation-delay:-3s">☕</span><span class="floaty" style="top:60%;right:30%;animation-delay:-6s">💻</span>
+<div class="wrap" style="position:relative">
+<span class="chip glass">Premium web agency · Crafted with warmth</span>
+<h1 id="h1">Build Your <span class="rot" id="rot">Dream</span><br>Website</h1>
+<p class="sub" style="font-size:1.15rem">Cozy Developers designs animated, fast and beautifully responsive websites for businesses and brands worldwide — and takes your order right here.</p>
+<div class="cta"><a class="btn" href="#shop">Get Started</a><a class="btn ghost" href="#shop">Explore Plans</a></div>
+</div></section>
+
+<section id="services"><div class="wrap center">
+<h2 class="rv">What we build</h2><p class="sub rv">From a first landing page to a full online store, every project gets the same careful craft.</p>
+<div class="grid">
+<div class="glass card rv"><div class="ico">🎨</div><h3>UI/UX Design</h3><p class="sub">Warm, modern interfaces that make visitors stay.</p></div>
+<div class="glass card rv"><div class="ico">⚡</div><h3>Development</h3><p class="sub">Clean, fast, SEO-friendly code that scales.</p></div>
+<div class="glass card rv"><div class="ico">🎬</div><h3>Animation</h3><p class="sub">Smooth micro-interactions and scroll effects.</p></div>
+<div class="glass card rv"><div class="ico">🛒</div><h3>E-Commerce</h3><p class="sub">Carts, checkout and order management.</p></div>
+</div></div></section>
+
+<section id="shop" class="bg2"><div class="wrap center">
+<h2 class="rv">Website packages</h2><p class="sub rv">Pick a plan and order in under a minute. Prices are one-time project prices, shown in your currency.</p>
+<div class="grid" id="pkgs" style="text-align:left"></div>
+</div></section>
+
+<section id="custom"><div class="wrap"><div class="glass card rv" style="max-width:760px;margin:auto">
+<h2>Custom Plan</h2><p class="sub">Need something unique? Describe your dream site and we’ll quote it personally.</p>
+<form id="customForm">
+<div class="two"><label>Your name<input name="name" required></label><label>WhatsApp number<input name="wa" required inputmode="tel" placeholder="+1 555 000 0000"></label></div>
+<div class="two"><label>Website type<input name="type" required placeholder="Portfolio, SaaS, booking…"></label><label>Number of pages<input name="pages" type="number" min="1" value="5"></label></div>
+<div class="two"><label>Email<input name="email" type="email" required></label><label>Country<input name="country" required placeholder="Pakistan"></label></div>
+<label>Phone number (if different from WhatsApp)<input name="phone" inputmode="tel"></label>
+<label>Required features<textarea name="features" rows="2" required></textarea></label>
+<div class="two"><label>Preferred design<input name="design" placeholder="Minimal, bold, cozy…"></label><label>Animation level<select name="anim"><option>None</option><option>Subtle</option><option selected>Moderate</option><option>Heavy / premium</option></select></label></div>
+<div class="two"><label>Budget (USD)<input name="budget" placeholder="e.g. 800"></label><label>Additional requirements<input name="extra"></label></div>
+<button class="btn" type="submit">Submit Custom Request</button>
+</form></div></div></section>
+
+<section id="why" class="bg2"><div class="wrap center">
+<h2 class="rv">Why choose us</h2><p class="sub rv">A small, dedicated studio with agency-grade standards.</p>
+<div class="grid">
+<div class="glass card rv"><div class="ico">🏆</div><h3>Premium quality</h3><p class="sub">Pixel-perfect design, never a recycled template.</p></div>
+<div class="glass card rv"><div class="ico">🚀</div><h3>Fast delivery</h3><p class="sub">Clear timelines and regular progress updates.</p></div>
+<div class="glass card rv"><div class="ico">💬</div><h3>Direct support</h3><p class="sub">Talk to your developer by email anytime.</p></div>
+<div class="glass card rv"><div class="ico">📱</div><h3>Fully responsive</h3><p class="sub">Flawless on phone, tablet and desktop.</p></div>
+</div></div></section>
+
+
+<section id="faq" class="bg2"><div class="wrap" style="max-width:760px">
+<h2 class="center rv">FAQ</h2>
+<details class="glass rv"><summary>How long does a website take?</summary><p>Simple sites take about 1–2 weeks; animated and e-commerce projects take 3–6 weeks depending on scope.</p></details>
+<details class="glass rv"><summary>How do I pay?</summary><p>After you order, we confirm scope and price by email and agree a payment method together.</p></details>
+<details class="glass rv"><summary>Can I request changes?</summary><p>Yes — revisions are part of the process until you’re happy.</p></details>
+<details class="glass rv"><summary>Can I track my order?</summary><p>Keep your Order ID and email us for a status update anytime.</p></details>
+</div></section>
+
+<section id="reviews" style="display:none"><div class="wrap center"><h2>Kind words</h2><p class="sub">What our customers say.</p><div class="grid" id="revGrid" style="text-align:left"></div></div></section>
+
+<section id="track" class="bg2"><div class="wrap"><div class="glass card rv" style="max-width:640px;margin:auto">
+<h2>Track your order</h2><p class="sub">Enter your Order ID and the email you used when ordering.</p>
+<form id="trackForm"><div class="two"><label>Order ID<input id="tId" required placeholder="CD-XXXX-XXXX"></label><label>Email<input id="tEm" type="email" required></label></div><button class="btn" type="submit">Track</button></form>
+<div id="tOut" style="margin-top:20px"></div>
+<p class="sub" style="margin-top:14px">For more inquiries contact us: <a href="mailto:aturtlemc1@gmail.com">aturtlemc1@gmail.com</a></p></div></div></section>
+
+<section id="contact"><div class="wrap"><div class="grid">
+<div class="glass card rv"><h2>Let’s talk</h2>
+<p><a id="mailLink" href="#">✉️ <span id="mailTxt"></span></a></p>
+<p class="sub">Social: <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/" target="_blank" rel="noopener">X</a> · <a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></p></div>
+<form class="glass card rv" id="contactForm"><label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label><label>Message<textarea name="msg" rows="3" required></textarea></label><button class="btn" type="submit">Send message</button></form>
+</div></div></section>
+</main>
+
+<section id="admin"><div class="wrap">
+<h2>Admin dashboard</h2><p class="sub" id="adminMsg">Checking access…</p>
+<form id="gate" style="display:none;max-width:320px"><label>Admin email<input type="email" id="aem" autocomplete="username" required></label><label>Password<input type="password" id="gpw" autocomplete="current-password" required></label><div id="ts2" style="margin:10px 0"></div><button class="btn" type="submit">Log in</button><p class="sub" id="gerr" style="color:#c0392b"></p></form>
+<button class="btn ghost" id="adminOut" style="display:none;margin-bottom:20px">Sign out</button>
+<div id="adminBody" style="display:none">
+<div class="grid"><div class="glass card"><div class="stat" id="sTot">0</div>Total orders</div><div class="glass card"><div class="stat" id="sNew">0</div>New</div><div class="glass card"><div class="stat" id="sDone">0</div>Completed</div><div class="glass card"><div class="stat" id="sRev">$0</div>Revenue (completed)</div><div class="glass card"><div class="stat" id="sMon">$0</div>This month</div></div>
+<div class="glass card" style="margin-top:22px"><b>Revenue by month (USD)</b><div id="revChart" style="display:flex;align-items:flex-end;gap:10px;height:130px;margin-top:12px"></div></div>
+<h3 style="margin-top:36px">Orders &amp; custom requests</h3>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><input id="fq" placeholder="Search name, email, ID…" style="flex:2;min-width:180px;margin:0"><select id="fs" style="flex:1;min-width:140px;margin:0"><option value="">All statuses</option><option>new</option><option>in progress</option><option>completed</option><option>cancelled</option></select><button class="btn ghost" id="csv" type="button">Export CSV</button></div>
+<div class="glass scroll"><table><thead><tr><th>ID</th><th>Customer</th><th>Package</th><th>Details</th><th>Status &amp; progress</th><th>Notes</th></tr></thead><tbody id="orders"></tbody></table></div>
+<h3 style="margin-top:36px">Customer reviews</h3><div class="glass scroll"><table><thead><tr><th>Customer</th><th>Rating</th><th>Review</th><th>Action</th></tr></thead><tbody id="revRows"></tbody></table></div>
+<h3 style="margin-top:36px">Packages</h3><div class="grid" id="pkgEdit"></div>
+</div>
+<p><a href="#top">← Back to site</a></p></div></section>
+
+<footer><div class="wrap"><div><b>Cozy Developers</b><br>Premium websites, made with warmth.</div><div>© <span id="yr"></span> Cozy Developers. All rights reserved.</div><div><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></div></div></footer>
+
+<div class="modal" id="orderModal"><div class="box">
+<button class="x" data-close aria-label="Close">×</button>
+<div id="authStep" style="display:none"><h2>Verify your email</h2><p class="sub">Sign in so we can confirm your order. We’ll email you a 6-digit code.</p>
+<button class="btn ghost" id="gBtn" type="button" style="width:100%">Continue with Google</button>
+<p class="center sub" id="orTxt">or</p>
+<label>Your email<input type="email" id="aEmail" autocomplete="email"></label><div id="ts1" style="margin:10px 0"></div><button class="btn" id="sendCode" type="button" style="width:100%">Send code</button><p class="sub" id="aErr" style="color:#c0392b"></p></div>
+<div id="codeStep" style="display:none"><h2>Enter your code</h2><p class="sub" id="codeMsg"></p><label>Verification code<input id="codeIn" inputmode="numeric" maxlength="8" autocomplete="one-time-code"></label><button class="btn" id="verBtn" type="button" style="width:100%">Verify</button><p class="sub" id="cErr" style="color:#c0392b"></p></div>
+<div id="orderStep" style="display:none"><h2 id="oTitle">Place your order</h2>
+<form id="orderForm"><div class="two"><label>Full name<input name="name" required></label><label>WhatsApp number<input name="wa" required inputmode="tel" placeholder="+1 555 000 0000"></label></div>
+<div class="two"><label>Email<input name="email" type="email" required></label><label>Country<input name="country" required placeholder="Pakistan"></label></div>
+<label>Phone number (if different from WhatsApp)<input name="phone" inputmode="tel"></label>
+<label>Selected package<select name="pkg" id="oPkg"></select></label>
+<label>Website requirements<textarea name="req" rows="3" required placeholder="Pages, colors, features…"></textarea></label>
+<label>Additional details<textarea name="more" rows="2"></textarea></label>
+<div style="font-size:13px;font-weight:600;color:var(--mute);margin-bottom:12px">Coupon code (optional)<div style="display:flex;gap:8px;margin-top:6px"><input id="cpn" placeholder="Enter code" style="margin-top:0"><button type="button" class="btn ghost" id="cpnBtn" style="padding:10px 18px">Apply</button></div></div>
+<p class="sub" id="sum" style="font-weight:600"></p>
+<button class="btn" type="submit" id="oBtn" style="width:100%">Submit Order</button><p class="sub" id="oErr" style="color:#c0392b"></p></form></div>
+<div id="confirm" style="display:none;text-align:center"><div class="ico">🎉</div><h2 id="cH">Order received!</h2><p>Your Order ID</p><div class="oid" id="cId"></div><p class="sub" id="cNote" style="margin:12px auto"></p>
+<a class="btn" id="cWa" target="_blank" rel="noopener" href="#">Send order by email</a> <button class="btn ghost" data-close>Done</button>
+<p class="sub" style="margin-top:14px">For more inquiries contact us: <a href="mailto:aturtlemc1@gmail.com">aturtlemc1@gmail.com</a></p></div>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<script>
+/* ===== EDIT THESE ===== */
+var EMAIL="aturtlemc1@gmail.com";
+var SUPABASE_URL="https://qxpqgtqldkjvlaevdely.supabase.co", SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF4cHFndHFsZGtqdmxhZXZkZWx5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1Mzg5NjksImV4cCI6MjExMzExNDk2OX0.CiDHq5R7bW8ab-bkQhPnPPi6mlvyzCDoSJn2miA8CHU", TURNSTILE_KEY="PASTE_TURNSTILE_SITE_KEY", ENABLE_GOOGLE=false, sb=null;
+/* ====================== */
+var $=function(s){return document.querySelector(s)},esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var DEF=[
+{id:"p1",name:"Animated Website",price:27,desc:"A showpiece site that moves, glows and delights.",features:["Premium animations","Modern UI/UX","Smooth scrolling","Interactive elements","Responsive design","Professional sections"],pop:1},
+{id:"p2",name:"Normal Website",price:16,desc:"Clean, quick and professional — the essentials done right.",features:["Clean professional design","Responsive layout","Modern UI","Essential website sections","Fast loading","User-friendly navigation"]},
+{id:"p3",name:"Business Website",price:21,desc:"Turn visitors into customers with a business-first layout.",features:["Professional business design","Services & pricing sections","Contact forms","WhatsApp integration","Business-focused layout","Responsive design"]},
+{id:"p4",name:"E-Commerce Website",price:18,desc:"A complete online store, ready to sell.",features:["Online shopping interface","Product listings","Shopping cart","Product detail pages","Order management","Modern checkout interface"]}];
+var pkgs=JSON.parse(JSON.stringify(DEF)),db=null,user=null,orders=[];
+
+function renderPkgs(){
+ $("#pkgs").innerHTML=pkgs.map(function(p){return '<div class="glass card pk rv in'+(p.pop?' pop':'')+'">'+(p.pop?'<span class="tag">Popular</span>':'')+'<h3>'+esc(p.name)+'</h3><p class="sub">'+esc(p.desc)+'</p><div class="price">'+money(p.price)+' <small>one-time</small></div><ul>'+p.features.map(function(f){return'<li>'+esc(f)+'</li>'}).join("")+'</ul><button class="btn" data-order="'+esc(p.id)+'">Order Now</button></div>'}).join("");
+ $("#oPkg").innerHTML=pkgs.map(function(p){return'<option value="'+esc(p.id)+'">'+esc(p.name)+' — '+money(p.price)+'</option>'}).join("")+'<option value="custom">Custom Plan</option>';
+}
+var vemail="",COUPONS={COZY:4},coupon=null;
+function show(id){["authStep","codeStep","orderStep","confirm"].forEach(function(x){$("#"+x).style.display=x===id?(x==="confirm"?"block":""):"none"})}
+function openOrder(id){sessionStorage.setItem("cd_pend",JSON.stringify({k:"order",pkg:id}));gate()}
+async function sendCode(em){if(TS_ON&&!tsTok("ts1"))return{message:"Please complete the security check first."};var r=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true,captchaToken:tsTok("ts1")}});tsReset("ts1");return r.error}
+function showCode(em){show("codeStep");$("#cErr").textContent="";$("#codeMsg").textContent="We sent a code to "+em+". Check your inbox and spam folder."}
+async function gate(){
+ $("#orderModal").classList.add("on");
+ if(!sb){show("orderStep");return}
+ var ss=await sb.auth.getSession(),se=ss.data.session;
+ if(!se){$("#aErr").textContent="";show("authStep");tsRender("ts1");return}
+ if(sessionStorage.getItem("cd_ver")===se.user.email){proceed();return}
+ vemail=se.user.email;$("#aEmail").value=vemail;$("#aErr").textContent="Complete the check, then tap Send code.";show("authStep");tsRender("ts1")
+}
+async function proceed(){
+ var ss=await sb.auth.getSession(),em=ss.data.session.user.email,p=JSON.parse(sessionStorage.getItem("cd_pend")||"null");sessionStorage.removeItem("cd_pend");
+ if(!p||p.k==="signin"){$("#orderModal").classList.remove("on");return}
+ if(p.k==="custom"){show("");await saveCustom(p.d,em);return}
+ $("#oPkg").value=p.pkg;var ef=document.querySelector("#orderForm [name=email]");ef.value=em;ef.readOnly=true;$("#oErr").textContent="";coupon=null;$("#cpn").value="";sumUpdate();show("orderStep")
+}
+$("#gBtn").onclick=function(){if(sb)sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}})};
+function sumUpdate(){var p=pkgs.find(function(x){return x.id===$("#oPkg").value});if(!p){$("#sum").textContent="Custom plan: we’ll send you a personal quote.";return}var off=coupon?Math.min(coupon.off,p.price):0;$("#sum").textContent="Price: "+money(p.price)+(off?" − "+money(off)+" coupon = "+money(p.price-off):"")}
+$("#cpnBtn").onclick=function(){var c=$("#cpn").value.trim().toUpperCase();$("#oErr").textContent="";if(!c){coupon=null}else if(COUPONS[c]){coupon={code:c,off:COUPONS[c]}}else{coupon=null;$("#oErr").textContent="Invalid coupon code"}sumUpdate()};
+$("#oPkg").addEventListener("change",sumUpdate);
+$("#sendCode").onclick=async function(){var em=$("#aEmail").value.trim().toLowerCase();$("#aErr").textContent="";if(!em){$("#aErr").textContent="Enter your email";return}var er=await sendCode(em);if(er){$("#aErr").textContent=er.message;return}vemail=em;showCode(em)};
+$("#verBtn").onclick=async function(){var r=await sb.auth.verifyOtp({email:vemail,token:$("#codeIn").value.trim(),type:"email"});if(r.error){$("#cErr").textContent="Invalid or expired code";return}sessionStorage.setItem("cd_ver",vemail);$("#codeIn").value="";proceed();setTimeout(updSign,0)};
+document.addEventListener("click",function(e){
+ var o=e.target.closest("[data-order]");if(o)openOrder(o.dataset.order);
+ if(e.target.closest("[data-close]")||e.target===$("#orderModal"))$("#orderModal").classList.remove("on");
+});
+function newId(){return "CD-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase()}
+function mailUrl(s,t){return "mailto:"+EMAIL+"?subject="+encodeURIComponent(s)+"&body="+encodeURIComponent(t)}
+async function saveOrder(o){
+ if(!sb)throw new Error("db");
+ var r=await sb.from("orders").insert({id:o.id,type:o.type,name:o.name,whatsapp:o.whatsapp,email:o.email,country:o.country,phone:o.phone,pkg_id:o.pkgId,package:o.package,requirements:o.requirements,details:o.details,status:"new",coupon:o.coupon||"",discount:o.discount||0,total:o.total==null?null:o.total});
+ if(r.error)throw r.error;
+}
+function showConfirm(o,saved){
+ $("#orderStep").style.display="none";$("#confirm").style.display="block";$("#cH").textContent=saved?"Order received!":"One last step!";$("#cId").textContent=o.id;
+ $("#cNote").textContent=saved?"Saved securely. Keep your Order ID: you can track it anytime in the “Track Order” section. We’ll confirm scope and timeline by email.":"Please tap the button below and send your order by email to confirm it. Keep your Order ID.";
+ $("#cWa").href=mailUrl("Order "+o.id,"Order ID: "+o.id+"\nPackage: "+o.package+(o.total!=null?"\nTotal: "+usd(o.total)+(o.coupon?" (coupon "+o.coupon+")":""):"")+"\nName: "+o.name+"\nEmail: "+o.email+"\nCountry: "+o.country+"\nPhone: "+(o.phone||"")+"\nWhatsApp: "+o.whatsapp+"\nRequirements: "+o.requirements+"\nDetails: "+o.details);
+ $("#orderModal").classList.add("on");
+}
+function pkgName(id){var p=pkgs.find(function(x){return x.id===id});return p?p.name+" ("+usd(p.price)+")":"Custom Plan"}
+$("#orderForm").addEventListener("submit",async function(e){
+ e.preventDefault();var f=new FormData(e.target),b=$("#oBtn");b.disabled=true;b.textContent="Submitting…";
+ var o={id:newId(),type:"order",name:f.get("name"),whatsapp:f.get("wa"),email:f.get("email"),country:f.get("country"),phone:f.get("phone")||"",pkgId:f.get("pkg"),package:pkgName(f.get("pkg")),requirements:f.get("req"),details:f.get("more")||"",status:"new",createdAt:Date.now()},ok=true;var pp=pkgs.find(function(x){return x.id===o.pkgId});if(pp){var off=coupon?Math.min(coupon.off,pp.price):0;o.coupon=off?coupon.code:"";o.discount=off;o.total=pp.price-off}else{o.coupon="";o.discount=0;o.total=null}
+ try{await saveOrder(o)}catch(err){ok=false}
+ b.disabled=false;b.textContent="Submit Order";e.target.reset();showConfirm(o,ok);
+});
+$("#customForm").addEventListener("submit",function(e){e.preventDefault();var d={};new FormData(e.target).forEach(function(v,k){d[k]=v});sessionStorage.setItem("cd_pend",JSON.stringify({k:"custom",d:d}));e.target.reset();gate()});
+async function saveCustom(f,em){var ok=true;
+ var req="Type: "+f.type+" | Pages: "+f.pages+" | Features: "+f.features+" | Design: "+f.design+" | Animation: "+f.anim+" | Budget: "+f.budget+" | Extra: "+f.extra;
+ var o={id:newId(),type:"custom",name:f.name,whatsapp:f.wa,email:em,country:f.country,phone:f.phone||"",pkgId:"custom",package:"Custom Plan",requirements:req,details:"",status:"new"};
+ try{await saveOrder(o)}catch(err){ok=false}
+ showConfirm(o,ok)}
+$("#contactForm").addEventListener("submit",function(e){e.preventDefault();var f=new FormData(e.target);location.href=mailUrl("Message from "+f.get("name"),f.get("msg")+"\n\nReply to: "+f.get("email"));e.target.reset()});
+/* ---- UI ---- */
+$("#burger").onclick=function(){$("#links").classList.toggle("open")};
+$("#links").addEventListener("click",function(){$("#links").classList.remove("open")});
+$("#mailLink").href="mailto:"+EMAIL;$("#mailTxt").textContent=EMAIL;$("#yr").textContent=new Date().getFullYear();
+var words=["Dream","Animated","Premium","Online Store"],wi=0;setInterval(function(){wi=(wi+1)%words.length;var r=$("#rot");if(!r)return;r.style.opacity=0;setTimeout(function(){r.textContent=words[wi];r.style.opacity=1},300)},2600);$("#rot").style.transition="opacity .3s";
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});
+function watch(){document.querySelectorAll(".rv:not(.in)").forEach(function(el){io.observe(el)})}
+window.addEventListener("load",function(){setTimeout(function(){$("#loader").classList.add("done")},700)});
+setTimeout(function(){$("#loader").classList.add("done")},3000);
+/* ---- Admin ---- */
+function route(){var on=location.hash==="#admin";$("#admin").classList.toggle("on",on);$("#site").style.display=on?"none":"";if(on)window.scrollTo(0,0);if(on&&$("#gate").style.display==="block")tsRender("ts2");if(on&&sb&&$("#adminBody").style.display==="block"){loadOrders();loadRev()}}
+window.addEventListener("hashchange",route);
+function mapRow(r){return Object.assign({},r,{pkgId:r.pkg_id,createdAt:new Date(r.created_at).getTime()})}
+async function loadOrders(){var r=await sb.from("orders").select("*").order("created_at",{ascending:false});if(!r.error){orders=r.data.map(mapRow);renderAdmin()}else{$("#adminMsg").textContent="Could not load orders: "+r.error.message}}
+async function openAdmin(){$("#gate").style.display="none";$("#adminOut").style.display="";$("#adminMsg").textContent="Signed in. Orders refresh automatically.";$("#adminBody").style.display="block";await loadOrders();renderEdit();loadRev();
+ if(!window.__rt)window.__rt=sb.channel("orders-live").on("postgres_changes",{event:"*",schema:"public",table:"orders"},function(p){loadOrders();if(p&&p.eventType==="INSERT")toast("New order received!")}).on("postgres_changes",{event:"*",schema:"public",table:"reviews"},function(){loadRev()}).subscribe()}
+$("#gate").addEventListener("submit",async function(e){e.preventDefault();$("#gerr").textContent="";if(!sb){$("#gerr").textContent="Database not configured.";return}if(TS_ON&&!tsTok("ts2")){$("#gerr").textContent="Complete the security check.";return}var r=await sb.auth.signInWithPassword({email:$("#aem").value,password:$("#gpw").value,options:{captchaToken:tsTok("ts2")}});tsReset("ts2");if(r.error){$("#gerr").textContent="Wrong email or password";return}if((r.data.user.email||"").toLowerCase()!==EMAIL.toLowerCase()){await sb.auth.signOut();$("#gerr").textContent="Not an admin account";return}openAdmin()});
+$("#adminOut").addEventListener("click",function(){sb.auth.signOut().then(function(){location.reload()})});
+function renderAdmin(){
+ var q=($("#fq").value||"").toLowerCase(),fs=$("#fs").value,now=new Date();
+ var all=orders.slice().sort(function(a,b){return b.createdAt-a.createdAt}),done=all.filter(function(o){return o.status==="completed"});
+ function mk(t){var d=new Date(t);return d.getFullYear()+"-"+(d.getMonth()+1)}
+ var sum=function(a){return a.reduce(function(t,o){return t+Number(o.total||0)},0)},nNew=all.filter(function(o){return o.status==="new"}).length;
+ $("#sTot").textContent=all.length;$("#sNew").textContent=nNew;$("#sDone").textContent=done.length;
+ $("#sRev").textContent=usd(sum(done));$("#sMon").textContent=usd(sum(done.filter(function(o){return mk(o.createdAt)===mk(now.getTime())})));
+ var months=[];for(var k=5;k>=0;k--){var d=new Date(now.getFullYear(),now.getMonth()-k,1);months.push({key:d.getFullYear()+"-"+(d.getMonth()+1),lab:d.toLocaleString("en",{month:"short"}),v:0})}
+ done.forEach(function(o){var m=months.find(function(x){return x.key===mk(o.createdAt)});if(m)m.v+=Number(o.total||0)});
+ var mx=Math.max.apply(null,months.map(function(m){return m.v}).concat([1]));
+ $("#revChart").innerHTML=months.map(function(m){return'<div style="flex:1;text-align:center;font-size:12px"><div style="font-weight:600;min-height:18px">'+(m.v?usd(m.v):"")+'</div><div style="height:'+Math.round(m.v/mx*90)+'px;min-height:3px;background:linear-gradient(var(--acc),var(--brown));border-radius:6px 6px 0 0"></div>'+m.lab+'</div>'}).join("");
+ document.title=(nNew?"("+nNew+") New orders · ":"")+"Cozy Developers";
+ var S=["new","in progress","completed","cancelled"],G=[["design","Design"],["development","Development"],["review","Review"],["delivered","Delivered"]];
+ var rows=all.filter(function(o){return(!fs||o.status===fs)&&(!q||[o.id,o.name,o.email,o.country,o.package].join(" ").toLowerCase().indexOf(q)>-1)});
+ $("#orders").innerHTML=rows.map(function(o){return'<tr><td><b>'+esc(o.id)+'</b><br><small>'+new Date(o.createdAt).toLocaleString()+'</small></td><td>'+esc(o.name)+'<br><a href="https://wa.me/'+esc(String(o.whatsapp).replace(/\D/g,""))+'" target="_blank" rel="noopener">'+esc(o.whatsapp)+'</a><br>'+esc(o.email||"")+' · <a href="mailto:'+esc(o.email||"")+'?subject='+encodeURIComponent("Your order "+o.id)+'">Email</a><br>'+esc(o.country||"")+(o.phone?'<br>'+esc(o.phone):"")+'</td><td>'+esc(o.package)+(o.type==="custom"?' <small>(custom)</small>':'')+(o.total!=null?'<br><b>'+usd(o.total)+'</b>'+(o.coupon?' <small>('+esc(o.coupon)+' −'+usd(o.discount)+')</small>':''):'')+'</td><td>'+esc(o.requirements)+'<br><small>'+esc(o.details)+'</small></td><td><select data-st="'+esc(o.id)+'">'+S.map(function(s){return'<option'+(s===o.status?' selected':'')+'>'+s+'</option>'}).join("")+'</select><select data-sg="'+esc(o.id)+'" style="margin-top:6px">'+G.map(function(g){return'<option value="'+g[0]+'"'+(g[0]===o.stage?' selected':'')+'>'+g[1]+'</option>'}).join("")+'</select></td><td><textarea data-nt="'+esc(o.id)+'" rows="3" placeholder="Private note">'+esc(o.notes||"")+'</textarea><button class="btn ghost" style="padding:6px 14px;margin-top:6px" data-del="'+esc(o.id)+'">Delete</button></td></tr>'}).join("")||'<tr><td colspan="6">No orders found.</td></tr>'}
+$("#fq").addEventListener("input",renderAdmin);$("#fs").addEventListener("change",renderAdmin);
+$("#csv").addEventListener("click",function(){var cols=["id","created_at","name","email","whatsapp","phone","country","package","total","coupon","status","stage","requirements","details","notes"];
+ var lines=[cols.join(",")].concat(orders.map(function(o){return cols.map(function(c){return'"'+String(o[c]==null?"":o[c]).replace(/"/g,'""')+'"'}).join(",")}));
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"}));a.download="orders.csv";a.click()});
+function toast(t){var d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},6000);try{var c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();setTimeout(function(){o.stop();c.close()},180)}catch(e){}}
+document.addEventListener("click",function(e){var x=e.target.closest("[data-del]");if(!x||!sb)return;
+ if(confirm("Delete order "+x.dataset.del+" permanently?"))sb.from("orders").delete().eq("id",x.dataset.del).then(function(r){if(r.error){alert("Could not delete the order")}else{orders=orders.filter(function(o){return o.id!==x.dataset.del});renderAdmin();loadRev()}})});
+async function loadRev(){var r=await sb.from("reviews").select("*").order("created_at",{ascending:false});if(r.error)return;
+ $("#revRows").innerHTML=r.data.map(function(v){return'<tr><td>'+esc(v.name)+'<br><small>'+esc(v.order_id)+'</small></td><td>'+"★".repeat(v.rating)+'</td><td>'+esc(v.comment)+'</td><td><button class="btn ghost" style="padding:6px 14px" data-ra="'+esc(v.id)+'" data-v="'+(v.approved?0:1)+'">'+(v.approved?"Hide":"Approve")+'</button> <button class="btn ghost" style="padding:6px 14px" data-rd="'+esc(v.id)+'">Delete</button></td></tr>'}).join("")||'<tr><td colspan="4">No reviews yet.</td></tr>'}
+document.addEventListener("click",function(e){var a=e.target.closest("[data-ra]"),d=e.target.closest("[data-rd]");if(!sb)return;
+ if(a)sb.from("reviews").update({approved:a.dataset.v==="1"}).eq("id",a.dataset.ra).then(loadRev);
+ if(d&&confirm("Delete this review?"))sb.from("reviews").delete().eq("id",d.dataset.rd).then(loadRev)});
+document.addEventListener("change",function(e){var t=e.target,d=t.dataset||{};if(!sb)return;
+ var id=d.st||d.sg||d.nt,f=d.st?{status:t.value}:d.sg?{stage:t.value}:d.nt?{notes:t.value}:null;
+ if(id&&f)sb.from("orders").update(f).eq("id",id).then(function(r){if(r.error){alert("Could not save")}else{var o=orders.find(function(x){return x.id===id});if(o){Object.assign(o,f);if(!d.nt)renderAdmin()}}})});
+function renderEdit(){
+ $("#pkgEdit").innerHTML=pkgs.map(function(p){return'<div class="glass card" data-pe="'+esc(p.id)+'"><label>Name<input data-f="name" value="'+esc(p.name)+'"></label><label>Price (USD)<input data-f="price" type="number" value="'+esc(p.price)+'"></label><label>Description<textarea data-f="desc" rows="2">'+esc(p.desc)+'</textarea></label><label>Features (one per line)<textarea data-f="features" rows="5">'+esc(p.features.join("\n"))+'</textarea></label><button class="btn" data-save="'+esc(p.id)+'">Save</button></div>'}).join("");
+}
+document.addEventListener("click",function(e){var id=e.target.dataset&&e.target.dataset.save;if(!id||!sb)return;
+ var c=document.querySelector('[data-pe="'+id+'"]'),base=pkgs.find(function(p){return p.id===id});
+ var d={id:id,name:c.querySelector('[data-f=name]').value,price:Number(c.querySelector('[data-f=price]').value)||0,description:c.querySelector('[data-f=desc]').value,features:c.querySelector('[data-f=features]').value.split("\n").map(function(x){return x.trim()}).filter(Boolean),pop:base.pop?1:0};
+ e.target.textContent="Saving…";sb.from("packages").upsert(d).then(function(r){e.target.textContent=r.error?"Failed":"Saved ✓"});setTimeout(function(){e.target.textContent="Save"},1800)});
+var STAGES=["Design","Development","Review","Delivered"],SG=["design","development","review","delivered"];
+var TS_ON=TURNSTILE_KEY.indexOf("PASTE")!==0&&TURNSTILE_KEY!=="";
+function tsRender(id){if(!TS_ON||!window.turnstile)return;var el=$("#"+id);if(el.dataset.w){el.dataset.tok="";turnstile.reset(el.dataset.w)}else{el.dataset.w=turnstile.render(el,{sitekey:TURNSTILE_KEY,callback:function(t){el.dataset.tok=t},"expired-callback":function(){el.dataset.tok=""}})}}
+function tsTok(id){return TS_ON?($("#"+id).dataset.tok||undefined):undefined}
+function tsReset(id){if(!TS_ON||!window.turnstile)return;var el=$("#"+id);el.dataset.tok="";if(el.dataset.w)turnstile.reset(el.dataset.w)}
+async function loadReviews(){var r=await sb.from("reviews").select("name,rating,comment").eq("approved",true).order("created_at",{ascending:false}).limit(6);if(r.error||!r.data||!r.data.length)return;
+ $("#revGrid").innerHTML=r.data.map(function(v){return'<div class="glass card"><div style="color:var(--acc)">'+"★".repeat(v.rating)+"☆".repeat(5-v.rating)+'</div><p>“'+esc(v.comment)+'”</p><b>— '+esc(v.name)+'</b></div>'}).join("");$("#reviews").style.display="";watch()}
+$("#trackForm").addEventListener("submit",async function(e){e.preventDefault();var out=$("#tOut");out.textContent="";
+ if(!sb){out.textContent="Tracking is not available right now.";return}
+ var id=$("#tId").value.trim().toUpperCase(),em=$("#tEm").value.trim().toLowerCase();
+ var r=await sb.rpc("track_order",{p_id:id,p_email:em});
+ if(r.error||!r.data||!r.data.length){out.textContent="No order found. Check your Order ID and email.";return}
+ var o=r.data[0],steps=["new","in progress","completed"],lab={"new":"Received","in progress":"In progress","completed":"Completed"},i=steps.indexOf(o.status),si=Math.max(0,SG.indexOf(o.stage));
+ var h='<p><b>'+esc(o.package)+'</b> · placed '+new Date(o.created_at).toLocaleDateString()+'</p>';
+ if(o.status==="cancelled")h+='<p class="st-new">This order was cancelled.</p>';
+ else{if(o.status==="completed")si=3;var pct=(si+1)*25;
+  h+='<div style="display:flex;gap:8px;flex-wrap:wrap">'+steps.map(function(x,k){return'<span class="chip glass" style="margin:0;'+(k<=i?'background:var(--acc);color:#fff':'')+'">'+(k<i?'✓ ':'')+lab[x]+'</span>'}).join("")+'</div>';
+  h+='<p style="margin:18px 0 6px"><b>Project progress</b> · '+pct+'%</p><div style="height:10px;border-radius:99px;background:var(--line);overflow:hidden"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,var(--acc),var(--brown))"></div></div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:6px">'+STAGES.map(function(x,k){return'<span'+(k<=si?' style="color:var(--brown);font-weight:700"':'')+'>'+x+'</span>'}).join("")+'</div>'}
+ if(o.status==="completed"){if(o.reviewed)h+='<p class="sub" style="margin-top:16px">Thank you for your review!</p>';else h+='<div style="margin-top:18px"><b>Leave a review</b><select id="rvR"><option value="5">★★★★★ Excellent</option><option value="4">★★★★ Good</option><option value="3">★★★ Okay</option><option value="2">★★ Poor</option><option value="1">★ Bad</option></select><textarea id="rvT" rows="3" maxlength="500" placeholder="Tell us about your experience"></textarea><button class="btn" id="rvB" type="button" style="margin-top:10px">Submit review</button><p class="sub" id="rvM"></p></div>'}
+ out.innerHTML=h;
+ var b=$("#rvB");if(b)b.onclick=async function(){var r2=await sb.rpc("submit_review",{p_id:id,p_email:em,p_rating:Number($("#rvR").value),p_comment:$("#rvT").value.trim()});
+  $("#rvM").textContent=r2.data==="ok"?"Thank you! Your review will appear after approval.":(r2.data==="already"?"You already reviewed this order.":"Could not submit your review.");if(r2.data==="ok")b.disabled=true}});
+/* ---- Runtime ---- */
+var CUR="USD",LANG="en",RATES={USD:1,PKR:277,INR:88,AED:3.67,SAR:3.75,EUR:0.86,GBP:0.75,CAD:1.38,AUD:1.52};
+function lsg(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var LANGS=[["en","English"],["ur","اردو"],["hi","हिन्दी"],["ar","العربية"],["es","Español"],["fr","Français"]];
+var CURS=[["USD","US Dollar"],["PKR","Pakistani Rupee"],["INR","Indian Rupee"],["AED","UAE Dirham"],["SAR","Saudi Riyal"],["EUR","Euro"],["GBP","British Pound"],["CAD","Canadian Dollar"],["AUD","Australian Dollar"]];
+var K=["Services", "Shop", "Custom", "Why us", "FAQ", "Track Order", "Contact", "Get Started", "Explore Plans", "Order Now", "Submit Order", "Apply", "Track", "Website packages", "What we build", "Custom Plan", "Why choose us", "Track your order", "Let’s talk", "Full name", "Email", "Country", "WhatsApp number", "Website requirements", "Additional details", "Coupon code (optional)", "Submit Custom Request", "Send message", "Popular", "one-time", "Premium web agency · Crafted with warmth", "Cozy Developers designs animated, fast and beautifully responsive websites for businesses and brands worldwide — and takes your order right here.", "Order received!", "Verify your email", "Continue with Google", "Send code", "Verify", "For more inquiries contact us:", "Theme", "Language", "Currency", "☀ Light", "🌙 Dark", "Auto", "Menu"],V={"ur": ["خدمات", "شاپ", "کسٹم", "ہمیں کیوں چنیں", "عمومی سوالات", "آرڈر ٹریک کریں", "رابطہ", "شروع کریں", "پلانز دیکھیں", "ابھی آرڈر کریں", "آرڈر جمع کرائیں", "لاگو کریں", "ٹریک کریں", "ویب سائٹ پیکجز", "ہم کیا بناتے ہیں", "کسٹم پلان", "ہمیں کیوں منتخب کریں", "اپنا آرڈر ٹریک کریں", "آئیے بات کریں", "پورا نام", "ای میل", "ملک", "واٹس ایپ نمبر", "ویب سائٹ کی ضروریات", "اضافی تفصیلات", "کوپن کوڈ (اختیاری)", "کسٹم درخواست جمع کرائیں", "پیغام بھیجیں", "مقبول", "ایک بار", "پریمیم ویب ایجنسی · گرمجوشی سے تیار", "Cozy Developers دنیا بھر کے کاروباروں کے لیے متحرک، تیز اور خوبصورت ویب سائٹس بناتا ہے — اور آپ کا آرڈر یہیں لیتا ہے۔", "آرڈر موصول ہو گیا!", "اپنی ای میل کی تصدیق کریں", "گوگل کے ساتھ جاری رکھیں", "کوڈ بھیجیں", "تصدیق کریں", "مزید معلومات کے لیے ہم سے رابطہ کریں:", "تھیم", "زبان", "کرنسی", "☀ روشن", "🌙 تاریک", "خودکار", "مینو"], "hi": ["सेवाएँ", "शॉप", "कस्टम", "हमें क्यों चुनें", "अक्सर पूछे जाने वाले सवाल", "ऑर्डर ट्रैक करें", "संपर्क", "शुरू करें", "प्लान देखें", "अभी ऑर्डर करें", "ऑर्डर जमा करें", "लागू करें", "ट्रैक करें", "वेबसाइट पैकेज", "हम क्या बनाते हैं", "कस्टम प्लान", "हमें क्यों चुनें", "अपना ऑर्डर ट्रैक करें", "आइए बात करें", "पूरा नाम", "ईमेल", "देश", "व्हाट्सऐप नंबर", "वेबसाइट की ज़रूरतें", "अतिरिक्त जानकारी", "कूपन कोड (वैकल्पिक)", "कस्टम अनुरोध जमा करें", "संदेश भेजें", "लोकप्रिय", "एक बार", "प्रीमियम वेब एजेंसी · प्यार से बनाया", "Cozy Developers दुनिया भर के व्यवसायों के लिए एनिमेटेड, तेज़ और सुंदर वेबसाइट बनाता है — और आपका ऑर्डर यहीं लेता है।", "ऑर्डर मिल गया!", "अपने ईमेल की पुष्टि करें", "Google के साथ जारी रखें", "कोड भेजें", "सत्यापित करें", "अधिक जानकारी के लिए हमसे संपर्क करें:", "थीम", "भाषा", "मुद्रा", "☀ लाइट", "🌙 डार्क", "ऑटो", "मेनू"], "ar": ["الخدمات", "المتجر", "مخصص", "لماذا نحن", "الأسئلة الشائعة", "تتبع الطلب", "اتصل بنا", "ابدأ الآن", "استعرض الخطط", "اطلب الآن", "إرسال الطلب", "تطبيق", "تتبع", "باقات المواقع", "ماذا نصمم", "خطة مخصصة", "لماذا تختارنا", "تتبع طلبك", "لنتحدث", "الاسم الكامل", "البريد الإلكتروني", "الدولة", "رقم واتساب", "متطلبات الموقع", "تفاصيل إضافية", "رمز القسيمة (اختياري)", "إرسال الطلب المخصص", "إرسال الرسالة", "الأكثر طلبًا", "مرة واحدة", "وكالة ويب متميزة · بلمسة دافئة", "تصمم Cozy Developers مواقع متحركة وسريعة وجميلة للشركات والعلامات التجارية حول العالم — وتستلم طلبك هنا.", "تم استلام الطلب!", "تحقق من بريدك الإلكتروني", "المتابعة باستخدام Google", "إرسال الرمز", "تحقق", "لمزيد من الاستفسارات تواصل معنا:", "المظهر", "اللغة", "العملة", "☀ فاتح", "🌙 داكن", "تلقائي", "القائمة"], "es": ["Servicios", "Tienda", "Personalizado", "Por qué elegirnos", "Preguntas frecuentes", "Seguir pedido", "Contacto", "Empezar", "Ver planes", "Pedir ahora", "Enviar pedido", "Aplicar", "Seguir", "Paquetes web", "Qué creamos", "Plan personalizado", "Por qué elegirnos", "Sigue tu pedido", "Hablemos", "Nombre completo", "Correo electrónico", "País", "Número de WhatsApp", "Requisitos del sitio web", "Detalles adicionales", "Código de cupón (opcional)", "Enviar solicitud personalizada", "Enviar mensaje", "Popular", "pago único", "Agencia web premium · Hecha con cariño", "Cozy Developers diseña sitios web animados, rápidos y adaptables para negocios y marcas de todo el mundo, y recibe tu pedido aquí mismo.", "¡Pedido recibido!", "Verifica tu correo", "Continuar con Google", "Enviar código", "Verificar", "Para más consultas, contáctanos:", "Tema", "Idioma", "Moneda", "☀ Claro", "🌙 Oscuro", "Auto", "Menú"], "fr": ["Services", "Boutique", "Sur mesure", "Pourquoi nous", "FAQ", "Suivre la commande", "Contact", "Commencer", "Voir les offres", "Commander", "Envoyer la commande", "Appliquer", "Suivre", "Offres de sites web", "Ce que nous créons", "Offre sur mesure", "Pourquoi nous choisir", "Suivez votre commande", "Parlons-en", "Nom complet", "E-mail", "Pays", "Numéro WhatsApp", "Besoins du site web", "Détails supplémentaires", "Code promo (facultatif)", "Envoyer la demande sur mesure", "Envoyer le message", "Populaire", "paiement unique", "Agence web premium · Conçue avec soin", "Cozy Developers crée des sites web animés, rapides et adaptatifs pour les entreprises du monde entier, et prend votre commande ici même.", "Commande reçue !", "Vérifiez votre e-mail", "Continuer avec Google", "Envoyer le code", "Vérifier", "Pour plus de renseignements, contactez-nous :", "Thème", "Langue", "Devise", "☀ Clair", "🌙 Sombre", "Auto", "Menu"]},H1={"ur": "اپنی خوابوں کی ویب سائٹ بنائیں", "hi": "अपनी सपनों की वेबसाइट बनाएँ", "ar": "أنشئ موقع أحلامك", "es": "Crea el sitio web de tus sueños", "fr": "Créez le site web de vos rêves"},T={},H1ORIG=$("#h1")?$("#h1").innerHTML:"",ORIG=new WeakMap(),busy=false;
+Object.keys(V).forEach(function(l){T[l]={};K.forEach(function(k,i){T[l][k]=V[l][i]})});
+function usd(n){return "$"+Number(n).toLocaleString()}
+function money(n){var d=(CUR==="PKR"||CUR==="INR")?0:2;try{return new Intl.NumberFormat("en",{style:"currency",currency:CUR,minimumFractionDigits:0,maximumFractionDigits:d}).format(Number(n)*(RATES[CUR]||1))}catch(e){return usd(n)}}
+function tr(){if(busy)return;busy=true;var d=T[LANG],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,a=[];while(n=w.nextNode())a.push(n);
+ a.forEach(function(n){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName))return;var o=ORIG.has(n)?ORIG.get(n):n.nodeValue,k=o.trim();
+  if(d&&k&&d[k]){if(!ORIG.has(n))ORIG.set(n,o);n.nodeValue=o.replace(k,d[k])}else if(ORIG.has(n)){n.nodeValue=ORIG.get(n)}});busy=false}
+function mark(){var t=lsg("cd_theme")||"auto";document.querySelectorAll("[data-th]").forEach(function(b){b.classList.toggle("sel",b.dataset.th===t)});document.querySelectorAll("[data-lg]").forEach(function(b){b.classList.toggle("sel",b.dataset.lg===LANG)});document.querySelectorAll("[data-cu]").forEach(function(b){b.classList.toggle("sel",b.dataset.cu===CUR)})}
+function setTheme(t){var r=document.documentElement;if(t==="light"||t==="dark")r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");lss("cd_theme",t);mark()}
+function setLang(l){LANG=l;lss("cd_lang",l);document.documentElement.lang=l;document.documentElement.dir=(l==="ur"||l==="ar")?"rtl":"ltr";var h=$("#h1");if(h){if(l==="en")h.innerHTML=H1ORIG;else h.textContent=H1[l]}tr();mark()}
+function setCur(c){CUR=c;lss("cd_cur",c);renderPkgs();sumUpdate();mark()}
+function guess(){var r=((navigator.language||"").split("-")[1]||"").toUpperCase(),m={PK:"PKR",IN:"INR",AE:"AED",SA:"SAR",GB:"GBP",CA:"CAD",AU:"AUD",DE:"EUR",FR:"EUR",ES:"EUR",IT:"EUR",NL:"EUR"};return m[r]||"USD"}
+$("#langList").innerHTML=LANGS.map(function(l){return'<button class="opt" data-lg="'+l[0]+'">'+l[1]+'</button>'}).join("");
+$("#curList").innerHTML=CURS.map(function(c){return'<button class="opt" data-cu="'+c[0]+'">'+c[0]+' — '+c[1]+'</button>'}).join("");
+document.addEventListener("click",function(e){
+ if(e.target.closest("#setBtn")){$("#setPanel").classList.toggle("on");return}
+ var b=e.target.closest("[data-th]");if(b){setTheme(b.dataset.th);return}
+ b=e.target.closest("[data-lg]");if(b){setLang(b.dataset.lg);return}
+ b=e.target.closest("[data-cu]");if(b){setCur(b.dataset.cu);return}
+ if(!e.target.closest("#setPanel"))$("#setPanel").classList.remove("on")});
+CUR=lsg("cd_cur")||guess();setTheme(lsg("cd_theme")||"auto");setLang(lsg("cd_lang")||"en");
+new MutationObserver(function(){if(!busy)setTimeout(tr,60)}).observe(document.body,{childList:true,subtree:true});
+try{fetch("https://open.er-api.com/v6/latest/USD").then(function(r){return r.json()}).then(function(d){if(d&&d.rates){Object.keys(RATES).forEach(function(k){if(d.rates[k])RATES[k]=d.rates[k]});renderPkgs();sumUpdate()}}).catch(function(){})}catch(e){}
+["ur","hi","ar","es","fr"].forEach(function(l,i){T[l]["Sign in"]=["سائن اِن","साइन इन","تسجيل الدخول","Iniciar sesión","Se connecter"][i];T[l]["Sign out"]=["سائن آؤٹ","साइन आउट","تسجيل الخروج","Cerrar sesión","Se déconnecter"][i]});
+async function updSign(){var b=$("#signBtn");if(!b||!sb)return;var ss=await sb.auth.getSession(),se=ss.data.session;b.textContent=se?"Sign out":"Sign in";b.title=se?se.user.email:"";tr()}
+$("#signBtn").addEventListener("click",async function(e){e.preventDefault();$("#links").classList.remove("open");
+ if(!sb){$("#orderModal").classList.add("on");show("authStep");$("#aErr").textContent="Sign in is not set up yet. Paste your Supabase URL and key into index.html (see SETUP.md).";return}
+ var ss=await sb.auth.getSession();
+ if(ss.data.session){await sb.auth.signOut();sessionStorage.removeItem("cd_ver");sessionStorage.removeItem("cd_pend");updSign();return}
+ sessionStorage.setItem("cd_pend",JSON.stringify({k:"signin"}));gate()});
+if(!ENABLE_GOOGLE){$("#gBtn").style.display="none";$("#orTxt").style.display="none"}
+renderPkgs();watch();route();
+(async function(){
+ if(window.supabase&&SUPABASE_URL.indexOf("http")===0)sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ if(sb){sb.auth.onAuthStateChange(function(){setTimeout(updSign,0)});updSign()}
+ if(!sb){$("#adminMsg").textContent="Database is not configured yet (see setup steps).";return}
+ var pr=await sb.from("packages").select("*");
+ if(!pr.error&&pr.data&&pr.data.length){var m={};pr.data.forEach(function(x){m[x.id]=x});pkgs=DEF.map(function(p){var x=m[p.id];return x?Object.assign({},p,{name:x.name,price:Number(x.price),desc:x.description,features:x.features||p.features,pop:x.pop}):p});renderPkgs()}
+ loadReviews();var ss=await sb.auth.getSession();
+ var se=ss.data&&ss.data.session;if(se&&(se.user.email||"").toLowerCase()===EMAIL.toLowerCase())openAdmin();else if(se&&sessionStorage.getItem("cd_pend")&&sessionStorage.getItem("cd_ver")!==se.user.email)gate();else{$("#adminMsg").textContent="Admin login";$("#gate").style.display="block";if(location.hash==="#admin")tsRender("ts2")}
+ setInterval(function(){if($("#adminBody").style.display==="block"&&!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.nt)){loadOrders();loadRev()}},20000);
+})();
+</script>
+</body>
+</html>
