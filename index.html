@@ -253,13 +253,13 @@ document.addEventListener("click",function(e){
 function newId(){return "CD-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase()}
 function mailUrl(s,t){return "mailto:"+EMAIL+"?subject="+encodeURIComponent(s)+"&body="+encodeURIComponent(t)}
 async function saveOrder(o){
- if(!sb)throw new Error("db");
+ if(!sb){window.__lastErr="database not connected";throw new Error("db")}
  var r=await sb.from("orders").insert({id:o.id,type:o.type,name:o.name,whatsapp:o.whatsapp,email:o.email,country:o.country,phone:o.phone,pkg_id:o.pkgId,package:o.package,requirements:o.requirements,details:o.details,status:"new",coupon:o.coupon||"",discount:o.discount||0,total:o.total==null?null:o.total});
- if(r.error)throw r.error;
+ if(r.error){window.__lastErr=(r.error.message||"error")+(r.error.code?" ["+r.error.code+"]":"");throw r.error}
 }
 function showConfirm(o,saved){
  $("#orderStep").style.display="none";$("#confirm").style.display="block";$("#cH").textContent=saved?"Order received!":"One last step!";$("#cId").textContent=o.id;
- $("#cNote").textContent=saved?"Saved securely. Keep your Order ID: you can track it anytime in the “Track Order” section. We’ll confirm scope and timeline by email.":"Please tap the button below and send your order by email to confirm it. Keep your Order ID.";
+ $("#cNote").textContent=saved?"Saved securely. Keep your Order ID: you can track it anytime in the “Track Order” section. We’ll confirm scope and timeline by email.":"Please tap the button below and send your order by email to confirm it. Keep your Order ID."+(window.__lastErr?" (Reason: "+window.__lastErr+")":"")+"";
  $("#cWa").href=mailUrl("Order "+o.id,"Order ID: "+o.id+"\nPackage: "+o.package+(o.total!=null?"\nTotal: "+usd(o.total)+(o.coupon?" (coupon "+o.coupon+")":""):"")+"\nName: "+o.name+"\nEmail: "+o.email+"\nCountry: "+o.country+"\nPhone: "+(o.phone||"")+"\nWhatsApp: "+o.whatsapp+"\nRequirements: "+o.requirements+"\nDetails: "+o.details);
  $("#orderModal").classList.add("on");
 }
@@ -267,14 +267,14 @@ function pkgName(id){var p=pkgs.find(function(x){return x.id===id});return p?p.n
 $("#orderForm").addEventListener("submit",async function(e){
  e.preventDefault();var f=new FormData(e.target),b=$("#oBtn");b.disabled=true;b.textContent="Submitting…";
  var o={id:newId(),type:"order",name:f.get("name"),whatsapp:f.get("wa"),email:f.get("email"),country:f.get("country"),phone:f.get("phone")||"",pkgId:f.get("pkg"),package:pkgName(f.get("pkg")),requirements:f.get("req"),details:f.get("more")||"",status:"new",createdAt:Date.now()},ok=true;var pp=pkgs.find(function(x){return x.id===o.pkgId});if(pp){var off=coupon?Math.min(coupon.off,pp.price):0;o.coupon=off?coupon.code:"";o.discount=off;o.total=pp.price-off}else{o.coupon="";o.discount=0;o.total=null}
- try{await saveOrder(o)}catch(err){ok=false}
+ try{await saveOrder(o)}catch(err){ok=false;window.__lastErr=window.__lastErr||String((err&&err.message)||err)}
  b.disabled=false;b.textContent="Submit Order";e.target.reset();showConfirm(o,ok);
 });
 $("#customForm").addEventListener("submit",function(e){e.preventDefault();var d={};new FormData(e.target).forEach(function(v,k){d[k]=v});sessionStorage.setItem("cd_pend",JSON.stringify({k:"custom",d:d}));e.target.reset();gate()});
 async function saveCustom(f,em){var ok=true;
  var req="Type: "+f.type+" | Pages: "+f.pages+" | Features: "+f.features+" | Design: "+f.design+" | Animation: "+f.anim+" | Budget: "+f.budget+" | Extra: "+f.extra;
  var o={id:newId(),type:"custom",name:f.name,whatsapp:f.wa,email:em,country:f.country,phone:f.phone||"",pkgId:"custom",package:"Custom Plan",requirements:req,details:"",status:"new"};
- try{await saveOrder(o)}catch(err){ok=false}
+ try{await saveOrder(o)}catch(err){ok=false;window.__lastErr=window.__lastErr||String((err&&err.message)||err)}
  showConfirm(o,ok)}
 $("#contactForm").addEventListener("submit",function(e){e.preventDefault();var f=new FormData(e.target);location.href=mailUrl("Message from "+f.get("name"),f.get("msg")+"\n\nReply to: "+f.get("email"));e.target.reset()});
 /* ---- UI ---- */
