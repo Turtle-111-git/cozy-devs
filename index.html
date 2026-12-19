@@ -231,7 +231,7 @@ async function gate(){
  if(!sb){show("orderStep");return}
  var ss=await sb.auth.getSession(),se=ss.data.session;
  if(!se){$("#aErr").textContent="";show("authStep");tsRender("ts1");return}
- if(sessionStorage.getItem("cd_ver")===se.user.email){proceed();return}
+ if(se){proceed();return}
  vemail=se.user.email;$("#aEmail").value=vemail;$("#aErr").textContent="Complete the check, then tap Send code.";show("authStep");tsRender("ts1")
 }
 async function proceed(){
@@ -399,7 +399,7 @@ renderPkgs();watch();route();
  var pr=await sb.from("packages").select("*");
  if(!pr.error&&pr.data&&pr.data.length){var m={};pr.data.forEach(function(x){m[x.id]=x});pkgs=DEF.map(function(p){var x=m[p.id];return x?Object.assign({},p,{name:x.name,price:Number(x.price),desc:x.description,features:x.features||p.features,pop:x.pop}):p});renderPkgs()}
  loadReviews();var ss=await sb.auth.getSession();
- var se=ss.data&&ss.data.session;if(se&&(se.user.email||"").toLowerCase()===EMAIL.toLowerCase())openAdmin();else if(se&&sessionStorage.getItem("cd_pend")&&sessionStorage.getItem("cd_ver")!==se.user.email)gate();else{$("#adminMsg").textContent="Admin login";$("#gate").style.display="block";if(location.hash==="#admin")tsRender("ts2")}
+ var se=ss.data&&ss.data.session;if(se&&(se.user.email||"").toLowerCase()===EMAIL.toLowerCase())openAdmin();else if(se&&sessionStorage.getItem("cd_pend"))gate();else{$("#adminMsg").textContent="Admin login";$("#gate").style.display="block";if(location.hash==="#admin")tsRender("ts2")}
  setInterval(function(){if($("#adminBody").style.display==="block"&&!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.nt)){loadOrders();loadRev()}},20000);
 })();
 </script>
